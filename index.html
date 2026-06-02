@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EconoVida · Anexos · TFM Cristina Gualda García</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --viu:#F26522;--viu2:#c04d10;--viu-light:#FEE8D6;--viu-pale:#FFF8F4;
+  --dark:#1A0A00;--text:#1A0A00;--muted:#8A6555;--border:#F0D5C5;--white:#fff;
+  --verde:#2D8653;--azul:#1A5C9E;--morado:#7B3FA0;--dorado:#C17E1A;--rojo:#B03A2E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--viu-pale);color:var(--text);min-height:100vh}
+
+/* HERO */
+.hero{background:var(--viu);padding:52px 40px 72px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:50px;background:var(--viu-pale);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:10px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,60px);font-weight:900;color:white;line-height:1.05;margin-bottom:10px}
+.hero-title span{font-style:italic;opacity:.85}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.75);font-weight:300;max-width:560px;line-height:1.6;margin-top:10px}
+.hero-meta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 16px;font-size:11px;color:white;font-weight:500}
+.hero-deco{position:absolute;right:-80px;top:-60px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.hero-deco2{position:absolute;right:60px;top:10px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+
+/* STATS */
+.stats-bar{background:white;border-bottom:1px solid var(--border);padding:18px 40px}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--viu);line-height:1}
+.stat-label{font-size:10px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.stats-div{width:1px;height:36px;background:var(--border)}
+
+/* CATEGORÍAS NAV */
+.cat-nav{max-width:1100px;margin:28px auto 0;padding:0 40px;display:flex;gap:8px;flex-wrap:wrap}
+.cat-btn{background:white;border:1.5px solid var(--border);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--muted)}
+.cat-btn:hover,.cat-btn.active{background:var(--viu);border-color:var(--viu);color:white}
+
+/* GRID */
+.grid-wrap{max-width:1100px;margin:24px auto 60px;padding:0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+
+/* TARJETA */
+.acard{background:white;border-radius:16px;border:1.5px solid var(--border);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(242,101,34,.06);transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.acard:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(242,101,34,.14);border-color:var(--viu)}
+
+/* PREVIEW */
+.acard-preview{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+.acard-preview iframe{width:100%;height:100%;border:none;pointer-events:none;transform:scale(1);transform-origin:top left}
+.acard-preview .preview-icon{font-size:48px;opacity:.25}
+.acard-preview .preview-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(255,255,255,.9) 100%)}
+.acard-preview .preview-num{position:absolute;top:10px;left:12px;font-family:'Playfair Display',serif;font-size:11px;font-weight:700;color:white;background:var(--viu);padding:3px 10px;border-radius:10px}
+.acard-preview .preview-tipo{position:absolute;top:10px;right:12px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px}
+
+/* BODY */
+.acard-body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.acard-titulo{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.3}
+.acard-desc{font-size:12px;color:var(--muted);line-height:1.55;flex:1;margin-bottom:12px}
+.acard-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border)}
+.acard-sesion{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.acard-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--viu);text-decoration:none;background:var(--viu-light);padding:5px 12px;border-radius:8px;transition:background .2s}
+.acard-link:hover{background:var(--viu);color:white}
+
+/* Tipo badges */
+.tipo-canva{background:#FEE8D6;color:#c04d10}
+.tipo-gamma{background:#E8DAEF;color:#5C2A80}
+.tipo-html{background:#D4EDDA;color:#1A5C30}
+.tipo-excel{background:#D6EAF8;color:#1A4A7A}
+.tipo-kahoot{background:#FEF9E7;color:#7D6608}
+.tipo-genially{background:#FADBD8;color:#7B2D26}
+.tipo-rubrica{background:#F5F5F5;color:#555}
+
+/* Preview backgrounds */
+.bg-canva{background:linear-gradient(135deg,#F26522 0%,#f5a623 100%)}
+.bg-gamma{background:linear-gradient(135deg,#7B3FA0 0%,#a855c8 100%)}
+.bg-html{background:linear-gradient(135deg,#2D8653 0%,#3aab6b 100%)}
+.bg-excel{background:linear-gradient(135deg,#1A5C9E 0%,#2980d4 100%)}
+.bg-kahoot{background:linear-gradient(135deg,#C17E1A 0%,#e5a020 100%)}
+.bg-genially{background:linear-gradient(135deg,#B03A2E 0%,#e04e3e 100%)}
+.bg-rubrica{background:linear-gradient(135deg,#555 0%,#888 100%)}
+
+/* RUBRICA TABLE */
+.rubrica-wrap{max-width:1100px;margin:0 auto 60px;padding:0 40px;display:none}
+.rubrica-card{background:white;border-radius:16px;border:1.5px solid var(--border);overflow:hidden;box-shadow:0 2px 10px rgba(242,101,34,.06)}
+.rubrica-head{background:var(--viu);padding:18px 24px}
+.rubrica-head h2{font-family:'Playfair Display',serif;font-size:20px;color:white;margin-bottom:3px}
+.rubrica-head p{font-size:12px;color:rgba(255,255,255,.75)}
+.rubrica-table{width:100%;border-collapse:collapse;font-size:12px}
+.rubrica-table th{background:#FEE8D6;color:var(--viu2);font-weight:700;padding:10px 12px;text-align:left;border-bottom:2px solid var(--border)}
+.rubrica-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.rubrica-table tr:last-child td{border-bottom:none}
+.rubrica-table .crit{font-weight:600;color:var(--text)}
+.rubrica-nota{padding:12px 20px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);background:var(--viu-pale)}
+
+/* BACK BTN */
+.back-btn{display:none;background:var(--viu-light);color:var(--viu2);border:none;border-radius:8px;padding:8px 18px;font-family:'Outfit',sans-serif;font-weight:600;font-size:12px;cursor:pointer;margin:20px 40px 0;transition:background .2s}
+.back-btn:hover{background:var(--viu);color:white}
+
+/* FOOTER */
+footer{background:var(--viu);padding:24px 40px;text-align:center}
+footer p{color:rgba(255,255,255,.7);font-size:12px}
+footer strong{color:white}
+
+@media(max-width:700px){
+  .hero,.stats-bar{padding-left:20px;padding-right:20px}
+  .grid-wrap,.cat-nav,.rubrica-wrap{padding:0 16px}
+  .back-btn{margin-left:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-deco"></div><div class="hero-deco2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">TFM · Cristina Gualda García · VIU 2024–2025</div>
+    <h1 class="hero-title">Econo<span>Vida</span><br>Anexos digitales</h1>
+    <p class="hero-sub">Recursos didácticos interactivos de la propuesta de intervención gamificada para el TEFP en 3.º de ESO · IES Miguel Hernández, Ocaña (Toledo)</p>
+    <div class="hero-meta">
+      <span class="hero-badge">22 recursos</span>
+      <span class="hero-badge">Canva · Gamma · GitHub · Kahoot! · Genially</span>
+      <span class="hero-badge">Máster en TIC Aplicadas a la Educación</span>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">22</div><div class="stat-label">Anexos</div></div>
+    <div class="stats-div"></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">GitHub Pages</div></div>
+    <div class="stats-div"></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Presentaciones Gamma</div></div>
+    <div class="stats-div"></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Canva</div></div>
+    <div class="stats-div"></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">Kahoot!</div></div>
+    <div class="stats-div"></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">Genially</div></div>
+  </div>
+</div>
+
+<div class="cat-nav">
+  <button class="cat-btn active" onclick="filtrar('todos',this)">Todos</button>
+  <button class="cat-btn" onclick="filtrar('canva',this)">Canva</button>
+  <button class="cat-btn" onclick="filtrar('gamma',this)">Gamma</button>
+  <button class="cat-btn" onclick="filtrar('html',this)">GitHub / HTML</button>
+  <button class="cat-btn" onclick="filtrar('kahoot',this)">Kahoot!</button>
+  <button class="cat-btn" onclick="filtrar('genially',this)">Genially</button>
+  <button class="cat-btn" onclick="filtrar('rubrica',this)">Rúbricas</button>
+</div>
+
+<button class="back-btn" id="back-btn" onclick="ocultarRubrica()">← Volver a los anexos</button>
+
+<div class="rubrica-wrap" id="rubrica-wrap">
+  <div class="rubrica-card">
+    <div class="rubrica-head">
+      <h2>Rúbrica de evaluación · Misión 1</h2>
+      <p>Sesión 3 · Gestión de un imprevisto económico · Evaluación docente · Anexo H, Figura H8</p>
+    </div>
+    <table class="rubrica-table">
+      <thead><tr>
+        <th style="width:22%">Criterio de evaluación</th>
+        <th>Excelente (4 pts)</th>
+        <th>Notable (3 pts)</th>
+        <th>Básico (2 pts)</th>
+        <th>Insuficiente (1 pt)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="crit">Identificación del imprevisto y verificación del saldo</td><td>El coste del imprevisto se identifica correctamente y se comprueba con precisión si el saldo disponible lo cubre.</td><td>El coste se identifica correctamente pero la verificación del saldo presenta alguna imprecisión menor.</td><td>Se identifica el imprevisto pero la verificación del saldo es incorrecta o incompleta.</td><td>No se identifica el coste del imprevisto o no se realiza la verificación del saldo disponible.</td></tr>
+        <tr><td class="crit">Coherencia económica de la decisión</td><td>La decisión adoptada es coherente con el saldo real de la familia y tiene en cuenta alternativas viables si el saldo no es suficiente.</td><td>La decisión es adecuada pero no considera alternativas o se apoya en datos del presupuesto con algún error.</td><td>Hay una decisión pero no guarda coherencia clara con el saldo disponible o ignora restricciones económicas evidentes.</td><td>La decisión es incoherente con la situación económica de la familia o no se ha tomado ninguna decisión.</td></tr>
+        <tr><td class="crit">Argumentación con datos numéricos concretos</td><td>La justificación incluye datos numéricos del presupuesto que sustentan directamente la decisión adoptada.</td><td>La justificación menciona datos numéricos pero su relación con la decisión es parcial o imprecisa.</td><td>La justificación es escueta y apenas incluye datos del presupuesto para respaldar la decisión.</td><td>La justificación no incluye datos numéricos o los datos aportados son incorrectos.</td></tr>
+        <tr><td class="crit">Calidad y estructura de la justificación escrita</td><td>La justificación está bien organizada, usa vocabulario económico adecuado y expone el razonamiento con claridad.</td><td>La justificación es comprensible y usa algún término económico, aunque la organización es mejorable.</td><td>La justificación es poco clara o usa un vocabulario muy genérico sin términos económicos específicos.</td><td>La justificación es incomprensible, muy escueta o no responde a los criterios de la misión.</td></tr>
+        <tr><td class="crit">Participación y trabajo cooperativo</td><td>Todos los miembros participan activamente y el trabajo está bien organizado y distribuido.</td><td>La mayoría participa y el trabajo está razonablemente organizado.</td><td>La participación es desigual o el trabajo recae principalmente en uno o dos miembros.</td><td>Solo participa un miembro o el equipo no ha trabajado de forma cooperativa.</td></tr>
+      </tbody>
+    </table>
+    <div class="rubrica-nota">Nota. Puntuación máxima: 20 puntos. Los criterios 1 y 2 (coherencia económica) suman un 40 % del total; los criterios 3 y 4 (justificación escrita) suman otro 40 %; el criterio 5 (trabajo cooperativo) representa el 20 % restante. Elaboración propia.</div>
+  </div>
+</div>
+
+<div class="grid-wrap" id="grid">
+
+  <div class="acard" data-tipo="canva">
+    <div class="acard-preview bg-canva"><span class="preview-icon">🎨</span><div class="preview-overlay"></div><span class="preview-num">Anexo A · Fig. 1</span><span class="preview-tipo tipo-canva">Canva</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Presentación interactiva EconoVida</div>
+      <div class="acard-desc">Narrativa del proyecto, presentación de las cinco familias ficticias y reglas del juego. Recurso de apertura de la Sesión 1.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 1</span>
+        <a class="acard-link" href="https://canva.link/vun5z0a42m10ddx" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">👨‍👩‍👦</span><div class="preview-overlay"></div><span class="preview-num">Anexo B · Fig. 2</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Fichas de perfil familiar</div>
+      <div class="acard-desc">Perfil económico de las cinco familias ficticias de EconoVida. Cada equipo recibe su ficha al inicio de la Sesión 1.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 1</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Sesi-n-1/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="excel">
+    <div class="acard-preview bg-excel"><span class="preview-icon">📊</span><div class="preview-overlay"></div><span class="preview-num">Anexo C · Fig. 3</span><span class="preview-tipo tipo-excel">Excel</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Hoja de seguimiento EconoVida</div>
+      <div class="acard-desc">Registro de puntuaciones, ranking por equipos e insignias obtenidas a lo largo de las 12 sesiones del proyecto.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Todas las sesiones</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:500">Archivo Excel</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="gamma">
+    <div class="acard-preview bg-gamma"><span class="preview-icon">💡</span><div class="preview-overlay"></div><span class="preview-num">Anexo D · Fig. 4</span><span class="preview-tipo tipo-gamma">Gamma</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Presentación El Presupuesto Familiar</div>
+      <div class="acard-desc">Ingresos, gastos fijos, variables y saldo disponible. Recurso de contenido para la Sesión 2.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 2</span>
+        <a class="acard-link" href="https://gamma.app/docs/El-Presupuesto-Familiar-r2c2y0wmc9usyse" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">💰</span><div class="preview-overlay"></div><span class="preview-num">Anexo E · Fig. 5</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de presupuesto familiar interactiva</div>
+      <div class="acard-desc">Ficha de trabajo para calcular ingresos, gastos y saldo disponible de la familia asignada. Sesión 2.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 2</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Sesi-n-2/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">⚡</span><div class="preview-overlay"></div><span class="preview-num">Anexo F · Fig. 6</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Tarjeta de imprevisto económico — Misión 1</div>
+      <div class="acard-desc">Imprevisto económico asignado a cada equipo para la Misión 1. Cada familia recibe una situación diferente.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 3 · Misión 1</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/imprevisto/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">📝</span><div class="preview-overlay"></div><span class="preview-num">Anexo G · Fig. 7</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de respuesta — Misión 1</div>
+      <div class="acard-desc">Ficha para registrar la decisión económica del equipo ante el imprevisto y justificarla con datos del presupuesto familiar.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 3 · Misión 1</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/ficha-misi-n/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="rubrica" onclick="mostrarRubrica()">
+    <div class="acard-preview bg-rubrica"><span class="preview-icon">📋</span><div class="preview-overlay"></div><span class="preview-num">Anexo H · Fig. 8</span><span class="preview-tipo tipo-rubrica">Rúbrica</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Rúbrica de evaluación — Misión 1</div>
+      <div class="acard-desc">Rúbrica docente para evaluar la coherencia económica, la argumentación y el trabajo cooperativo en la Misión 1.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 3 · Misión 1</span>
+        <span class="acard-link" style="cursor:pointer">Ver rúbrica →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="gamma">
+    <div class="acard-preview bg-gamma"><span class="preview-icon">🛒</span><div class="preview-overlay"></div><span class="preview-num">Anexo I · Fig. 9</span><span class="preview-tipo tipo-gamma">Gamma</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Presentación Necesidad vs. Deseo</div>
+      <div class="acard-desc">Análisis de decisiones de consumo. ¿Qué diferencia una necesidad de un deseo en el contexto de cada familia? Sesión 4.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 4</span>
+        <a class="acard-link" href="https://gamma.app/docs/Necesidad-vs-Deseo-81k58jvea7pfbg0" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">⚖️</span><div class="preview-overlay"></div><span class="preview-num">Anexo J · Fig. 10</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Recurso interactivo — Derechos del consumidor</div>
+      <div class="acard-desc">Recurso HTML con casos específicos por familia para trabajar garantía legal, devolución y reclamación formal. Sesión 5.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 5</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Derechos-del-consumidor/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">📄</span><div class="preview-overlay"></div><span class="preview-num">Anexo K · Fig. 11</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de la Misión 2 — Caso de consumo</div>
+      <div class="acard-desc">Caso de consumo real asignado a cada familia para redactar una reclamación formal. Misión 2, Sesión 6.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 6 · Misión 2</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Sesi-n-6/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">📋</span><div class="preview-overlay"></div><span class="preview-num">Anexo L · Fig. 12</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Modelo de hoja de reclamación formal</div>
+      <div class="acard-desc">Modelo oficial de hoja de reclamaciones adaptado para EconoVida. Versión estándar y versión NEAE. Sesión 6.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 6 · Misión 2</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/hoja-de-reclamaci-n/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="gamma">
+    <div class="acard-preview bg-gamma"><span class="preview-icon">📢</span><div class="preview-overlay"></div><span class="preview-num">Anexo M · Fig. 13</span><span class="preview-tipo tipo-gamma">Gamma</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Presentación Estrategias publicitarias</div>
+      <div class="acard-desc">Las 5 técnicas de persuasión publicitaria con ejemplos reales y 3 anuncios de práctica al final. Sesión 7.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 7</span>
+        <a class="acard-link" href="https://gamma.app/docs/La-publicidad-no-te-vende-un-producto-te-vende-una-decision-hs87rqfq1zjfcfe" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">🔍</span><div class="preview-overlay"></div><span class="preview-num">Anexo N · Fig. 14</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de análisis publicitario</div>
+      <div class="acard-desc">Ficha para analizar anuncios reales identificando técnicas, público objetivo y necesidad vs. deseo. Versión estándar y NEAE.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 7</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Ficha-de-An-lisis-Publicidad/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">🏷️</span><div class="preview-overlay"></div><span class="preview-num">Anexo O · Fig. 15</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de la Misión 3 — Evaluamos una oferta</div>
+      <div class="acard-desc">Oferta comercial específica para cada familia. El equipo analiza, calcula el impacto económico y decide si conviene aceptarla.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 8 · Misión 3</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/evaluamos-la-oferta/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="gamma">
+    <div class="acard-preview bg-gamma"><span class="preview-icon">🌱</span><div class="preview-overlay"></div><span class="preview-num">Anexo P · Fig. 16</span><span class="preview-tipo tipo-gamma">Gamma</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Presentación ODS y consumo responsable</div>
+      <div class="acard-desc">Los Objetivos de Desarrollo Sostenible aplicados al consumo cotidiano y a las decisiones de la familia asignada. Sesión 9.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 9</span>
+        <a class="acard-link" href="https://gamma.app/docs/Los-Objetivos-de-Desarrollo-Sostenible-y5yuh2oqlyaqi0a" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">🌍</span><div class="preview-overlay"></div><span class="preview-num">Anexo Q · Fig. 17</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de reflexión sobre hábitos y ODS</div>
+      <div class="acard-desc">Ficha de trabajo para reflexionar sobre los hábitos de consumo de la familia asignada y vincularlos con los ODS pertinentes.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 9</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Sesi-n9/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="kahoot">
+    <div class="acard-preview bg-kahoot"><span class="preview-icon">🎮</span><div class="preview-overlay"></div><span class="preview-num">Anexo R · Fig. 18</span><span class="preview-tipo tipo-kahoot">Kahoot!</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Kahoot! EconoVida — Quiz de repaso</div>
+      <div class="acard-desc">30 preguntas sobre todos los contenidos trabajados a lo largo del proyecto. Repaso gamificado previo a la Misión Final.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 10</span>
+        <a class="acard-link" href="https://kahoot.it/challenge/0028133547" target="_blank">Abrir Kahoot! →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="canva">
+    <div class="acard-preview bg-canva"><span class="preview-icon">📊</span><div class="preview-overlay"></div><span class="preview-num">Anexo S · Fig. 19</span><span class="preview-tipo tipo-canva">Canva</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de la Misión Final — Plan de Consumo Responsable</div>
+      <div class="acard-desc">Ficha para diseñar el Plan de Consumo Responsable de la familia asignada integrando todos los contenidos del proyecto.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 11 · Misión Final</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/Sesi-n-11/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="genially">
+    <div class="acard-preview bg-genially"><span class="preview-icon">🎬</span><div class="preview-overlay"></div><span class="preview-num">Anexo T · Fig. 20</span><span class="preview-tipo tipo-genially">Genially</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Presentación de cierre — Sesión 12</div>
+      <div class="acard-desc">Presentación interactiva para la sesión de exposiciones finales con temporizador, ranking y ceremonia de entrega de insignias.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 12 · Cierre</span>
+        <a class="acard-link" href="https://view.genially.com/6a1c52342e49bb08c6106872" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">👥</span><div class="preview-overlay"></div><span class="preview-num">Anexo U · Fig. 21</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Ficha de coevaluación — Sesión 12</div>
+      <div class="acard-desc">Rúbrica de coevaluación entre pares para valorar las exposiciones del Plan de Consumo Responsable. Versión estándar y NEAE.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 12 · Cierre</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/coevaluaci-n/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="acard" data-tipo="html">
+    <div class="acard-preview bg-html"><span class="preview-icon">🏆</span><div class="preview-overlay"></div><span class="preview-num">Anexo V · Fig. 22</span><span class="preview-tipo tipo-html">GitHub</span></div>
+    <div class="acard-body">
+      <div class="acard-titulo">Insignias EconoVida</div>
+      <div class="acard-desc">Cinco insignias por misión completada más la insignia de cierre. Se entregan en la ceremonia final de la Sesión 12.</div>
+      <div class="acard-footer">
+        <span class="acard-sesion">Sesión 12 · Cierre</span>
+        <a class="acard-link" href="https://cristinagualdagarcia.github.io/insignias/" target="_blank">Abrir recurso →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>EconoVida · Anexos digitales</strong> · TFM Cristina Gualda García · Máster en TIC Aplicadas a la Educación · Universidad Internacional de Valencia · 2024–2025</p>
+</footer>
+
+<script>
+function filtrar(tipo, btn) {
+  document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  ocultarRubrica();
+  document.querySelectorAll('.acard').forEach(function(c){
+    if(tipo==='todos'||c.dataset.tipo===tipo){ c.style.display='flex'; }
+    else{ c.style.display='none'; }
+  });
+}
+
+function mostrarRubrica() {
+  document.getElementById('rubrica-wrap').style.display='block';
+  document.getElementById('grid').style.display='none';
+  document.getElementById('back-btn').style.display='inline-block';
+  document.querySelector('.cat-nav').style.display='none';
+  document.getElementById('rubrica-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function ocultarRubrica() {
+  document.getElementById('rubrica-wrap').style.display='none';
+  document.getElementById('grid').style.display='grid';
+  document.getElementById('back-btn').style.display='none';
+  document.querySelector('.cat-nav').style.display='flex';
+}
+</script>
+</body>
+</html>
